@@ -1,12 +1,9 @@
+-- Grounded in hashkey-stablecoin-ai (contracts/HKUSDProtocol.sol, contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def hashkey_stablecoin_aiUnitCostWei : Nat := 100000
+def hashkey_stablecoin_aiMaxCap : Nat := 10000
+def hashkey_stablecoin_aiDecimals : Nat := 9
+inductive HashkeyStablecoinAiErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
